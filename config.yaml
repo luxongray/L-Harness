@@ -1,0 +1,20 @@
+# L-Harness 配置文件（当前仅包含模型部分）
+# 以 $ 开头的值在加载时从环境变量读取（例如 $DEEPSEEK_API_KEY），未设置会直接报错
+models:
+  # DeepSeek 官方模型：通过 langchain-deepseek 接入
+  - name: deepseek-chat
+    display_name: DeepSeek Chat
+    description: DeepSeek 官方对话模型
+    use: langchain_deepseek:ChatDeepSeek
+    model: deepseek-chat
+    api_key: $DEEPSEEK_API_KEY
+    temperature: 0.7
+
+  # OpenAI 模型：通过 langchain-openai 接入
+  - name: gpt-4o-mini
+    display_name: GPT-4o mini
+    description: OpenAI 轻量对话模型
+    use: langchain_openai:ChatOpenAI
+    model: gpt-4o-mini
+    api_key: $OPENAI_API_KEY
+    temperature: 0.7
