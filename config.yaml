@@ -1,4 +1,4 @@
-# L-Harness 配置文件（当前仅包含模型部分）
+# L-Harness 配置文件（当前包含模型部分与工具部分）
 # 以 $ 开头的值在加载时从环境变量读取（例如 $DEEPSEEK_API_KEY），未设置会直接报错
 models:
   # DeepSeek 官方模型：通过 langchain-deepseek 接入
@@ -18,3 +18,20 @@ models:
     model: gpt-4o-mini
     api_key: $OPENAI_API_KEY
     temperature: 0.7
+
+# 工具配置（TinyFish 的 web_search / web_fetch）
+tools:
+  # TinyFish 搜索：GET https://api.search.tinyfish.ai
+  - name: web_search
+    group: web
+    use: l_harness.community.tinyfish.tools:web_search_tool
+    api_key: sk-tinyfish-l25JgzMeTmNMyqn4IiT2CUTWt2bFNq5N
+    max_results: 5
+    # include_domains: [docs.python.org]   # 可选：只在这些域名内搜索（列表或逗号分隔字符串）
+    # exclude_domains: [pinterest.com]     # 可选：排除这些域名
+
+  # TinyFish 网页抓取：POST https://api.fetch.tinyfish.ai
+  - name: web_fetch
+    group: web
+    use: l_harness.community.tinyfish.tools:web_fetch_tool
+    api_key: sk-tinyfish-l25JgzMeTmNMyqn4IiT2CUTWt2bFNq5N

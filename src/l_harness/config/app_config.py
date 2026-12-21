@@ -12,28 +12,41 @@ import yaml
 from pydantic import BaseModel, Field, PrivateAttr, model_validator
 
 from l_harness.config.model_config import ModelConfig
+from l_harness.config.tool_config import ToolConfig
 
 
 class AppConfig(BaseModel):
-    """应用配置，当前只包含模型列表"""
+    """应用配置，包含模型列表与工具列表"""
 
     models: list[ModelConfig] = Field(default_factory=list, description="可用模型配置列表")
+    tools: list[ToolConfig] = Field(default_factory=list, description="可用工具配置列表")
 
     # name -> ModelConfig 的查询索引，由 _build_name_index 构建，不参与序列化
     _model_by_name: dict[str, ModelConfig] = PrivateAttr(default_factory=dict)
+    # name -> ToolConfig 的查询索引，由 _build_name_index 构建，不参与序列化
+    _tool_by_name: dict[str, ToolConfig] = PrivateAttr(default_factory=dict)
 
     @model_validator(mode="after")
     def _build_name_index(self) -> AppConfig:
         """按 name 建立 O(1) 查询索引，同名配置保留第一个"""
-        index: dict[str, ModelConfig] = {}
+        model_index: dict[str, ModelConfig] = {}
         for model in self.models:
-            index.setdefault(model.name, model)
-        self._model_by_name = index
+            model_index.setdefault(model.name, model)
+        self._model_by_name = model_index
+
+        tool_index: dict[str, ToolConfig] = {}
+        for tool in self.tools:
+            tool_index.setdefault(tool.name, tool)
+        self._tool_by_name = tool_index
         return self
 
     def get_model_config(self, name: str) -> ModelConfig | None:
         """按配置名获取模型配置，不存在时返回 None"""
         return self._model_by_name.get(name)
+
+    def get_tool_config(self, name: str) -> ToolConfig | None:
+        """按配置名获取工具配置，不存在时返回 None"""
+        return self._tool_by_name.get(name)
 
     @classmethod
     def from_file(cls, config_path: str | Path | None = None) -> AppConfig:
