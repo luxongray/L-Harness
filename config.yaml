@@ -1,23 +1,31 @@
 # L-Harness 配置文件（当前包含模型部分与工具部分）
 # 以 $ 开头的值在加载时从环境变量读取（例如 $DEEPSEEK_API_KEY），未设置会直接报错
 models:
-  # DeepSeek 官方模型：通过 langchain-deepseek 接入
-  - name: deepseek-chat
-    display_name: DeepSeek Chat
-    description: DeepSeek 官方对话模型
+  # DeepSeek 官方 V4.1 Flash（官方 API 模型 ID：deepseek-flash，1M 上下文）
+  - name: deepseek-v4.1-flash
+    display_name: DeepSeek V4.1 Flash
+    description: DeepSeek 官方 V4.1 Flash，适合通用对话与工具调用
     use: langchain_deepseek:ChatDeepSeek
-    model: deepseek-chat
-    api_key: $DEEPSEEK_API_KEY
+    model: deepseek-flash
+    api_key: sk-ef72b38e905d4dfdb6db1a42b6be7470
     temperature: 0.7
 
-  # OpenAI 模型：通过 langchain-openai 接入
-  - name: gpt-4o-mini
-    display_name: GPT-4o mini
-    description: OpenAI 轻量对话模型
-    use: langchain_openai:ChatOpenAI
-    model: gpt-4o-mini
-    api_key: $OPENAI_API_KEY
-    temperature: 0.7
+  # 下面两个模型通过 $ENV 引用 key，需要先设置对应环境变量再取消注释
+  # - name: deepseek-chat
+  #   display_name: DeepSeek Chat
+  #   description: DeepSeek 官方对话模型
+  #   use: langchain_deepseek:ChatDeepSeek
+  #   model: deepseek-chat
+  #   api_key: $DEEPSEEK_API_KEY
+  #   temperature: 0.7
+  #
+  # - name: gpt-4o-mini
+  #   display_name: GPT-4o mini
+  #   description: OpenAI 轻量对话模型
+  #   use: langchain_openai:ChatOpenAI
+  #   model: gpt-4o-mini
+  #   api_key: $OPENAI_API_KEY
+  #   temperature: 0.7
 
 # 工具配置（TinyFish 的 web_search / web_fetch）
 tools:
